@@ -214,7 +214,7 @@ struct VTerm
         char leader[CSI_LEADER_MAX];
 
         int argi;
-        long args[CSI_ARGS_MAX];
+        long args[CSI_ARGS_MAX + 1]; // the last collects arguments past the limit
       } csi;
       struct {
         int command;
