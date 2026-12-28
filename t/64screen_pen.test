@@ -41,6 +41,12 @@ PUSH "x\e[74m0\e[73m2\e[m"
   ?screen_cell 0,9  = {0x30} width=1 attrs={S_} fg=rgb(240,240,240) bg=rgb(0,0,0)
   ?screen_cell 0,10 = {0x32} width=1 attrs={S^} fg=rgb(240,240,240) bg=rgb(0,0,0)
 
+!Dim
+PUSH "\e[H\e[0;2mE\e[1mF\e[22mG\e[m"
+  ?screen_cell 0,0  = {0x45} width=1 attrs={D} fg=rgb(240,240,240) bg=rgb(0,0,0)
+  ?screen_cell 0,1  = {0x46} width=1 attrs={BD} fg=rgb(240,240,240) bg=rgb(0,0,0)
+  ?screen_cell 0,2  = {0x47} width=1 attrs={} fg=rgb(240,240,240) bg=rgb(0,0,0)
+
 !EL sets only colours to end of line, not other attrs
 PUSH "\e[H\e[7;33;44m\e[K"
   ?screen_cell 0,0  = {} width=1 attrs={} fg=rgb(224,224,0) bg=rgb(0,0,224)

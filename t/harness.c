@@ -434,6 +434,7 @@ static struct {
   int font;
   int small;
   int baseline;
+  int dim;
   VTermColor foreground;
   VTermColor background;
 } state_pen;
@@ -469,6 +470,9 @@ static int state_setpenattr(VTermAttr attr, VTermValue *val, void *user)
     break;
   case VTERM_ATTR_BASELINE:
     state_pen.baseline = val->number;
+    break;
+  case VTERM_ATTR_DIM:
+    state_pen.dim = val->boolean;
     break;
   case VTERM_ATTR_FOREGROUND:
     state_pen.foreground = val->color;
@@ -1013,6 +1017,14 @@ int main(int argc, char **argv)
           else
             printf("%s\n", BOOLSTR(state_pen.italic));
         }
+        else if(streq(linep, "dim")) {
+          vterm_state_get_penattr(state, VTERM_ATTR_DIM, &val);
+          if(val.boolean != state_pen.dim)
+            printf("! pen dim mismatch; state=%s, event=%s\n",
+                BOOLSTR(val.boolean), BOOLSTR(state_pen.dim));
+          else
+            printf("%s\n", BOOLSTR(state_pen.dim));
+        }
         else if(streq(linep, "blink")) {
           vterm_state_get_penattr(state, VTERM_ATTR_BLINK, &val);
           if(val.boolean != state_pen.blink)
@@ -1174,6 +1186,7 @@ int main(int argc, char **argv)
         }
         printf("} width=%d attrs={", cell.width);
         if(cell.attrs.bold)      printf("B");
+        if(cell.attrs.dim)       printf("D");
         if(cell.attrs.underline) printf("U%d", cell.attrs.underline);
         if(cell.attrs.italic)    printf("I");
         if(cell.attrs.blink)     printf("K");

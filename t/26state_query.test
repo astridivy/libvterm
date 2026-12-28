@@ -36,6 +36,16 @@ PUSH "\e[1;5;7m"
 PUSH "\eP\$qm\e\\"
   output "\eP1\$r1;5;7m\e\\"
 
+!DECRQSS on SGR dim
+PUSH "\e[0;1;2m"
+PUSH "\eP\$qm\e\\"
+  output "\eP1\$r1;2m\e\\"
+
+!DECRQSS on SGR with every attribute
+PUSH "\e[0;1;2;3;4:3;5;7;8;9;11;73m\e[38:2:1:2:3m\e[48:2:4:5:6m"
+PUSH "\eP\$qm\e\\"
+  output "\eP1\$r1;2;3;4:3;5;7;8;9;11;38:2:1:2:3;48:2:4:5:6;73m\e\\"
+
 !DECRQSS on SGR ANSI colours
 PUSH "\e[0;31;42m"
 PUSH "\eP\$qm\e\\"

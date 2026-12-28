@@ -1857,7 +1857,7 @@ static void request_status_string(VTermState *state, VTermStringFragment frag)
   switch(tmp[0] | tmp[1]<<8 | tmp[2]<<16) {
     case 'm': {
       // Query SGR
-      long args[20];
+      long args[21]; // every attribute at once, with two RGB colours
       int argc = vterm_state_getpen(state, args, sizeof(args)/sizeof(args[0]));
       size_t cur = 0;
 

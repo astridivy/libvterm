@@ -21,6 +21,24 @@ PUSH "\e[22m"
 PUSH "\e[1m\e[m"
   ?pen bold = off
 
+!Dim
+PUSH "\e[2m"
+  ?pen dim = on
+  ?pen bold = off
+PUSH "\e[22m"
+  ?pen dim = off
+PUSH "\e[2m\e[m"
+  ?pen dim = off
+PUSH "\e[1;2m"
+  ?pen bold = on
+  ?pen dim = on
+PUSH "\e[22m"
+  ?pen bold = off
+  ?pen dim = off
+PUSH "\e[38;5;2m\e[48;2;2;2;2m"
+  ?pen dim = off
+PUSH "\e[m"
+
 !Underline
 PUSH "\e[4m"
   ?pen underline = 1

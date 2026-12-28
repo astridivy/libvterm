@@ -79,14 +79,19 @@ static void dump_cell(const VTermScreenCell *cell, const VTermScreenCell *prevce
       break;
     case FORMAT_SGR:
       {
-        // If all 7 attributes change, that means 7 SGRs max
+        // 7 attributes take one SGR each; bold and dim take 2 between them
         // Each colour could consume up to 5 entries
-        int sgr[7 + 2*5]; int sgri = 0;
+        int sgr[9 + 2*5]; int sgri = 0;
 
-        if(!prevcell->attrs.bold && cell->attrs.bold)
-          sgr[sgri++] = 1;
-        if(prevcell->attrs.bold && !cell->attrs.bold)
+        /* 22 ends both bold and dim, so whichever stays on is set again */
+        int intensity_off = (prevcell->attrs.bold && !cell->attrs.bold) ||
+                            (prevcell->attrs.dim && !cell->attrs.dim);
+        if(intensity_off)
           sgr[sgri++] = 22;
+        if(cell->attrs.bold && (intensity_off || !prevcell->attrs.bold))
+          sgr[sgri++] = 1;
+        if(cell->attrs.dim && (intensity_off || !prevcell->attrs.dim))
+          sgr[sgri++] = 2;
 
         if(!prevcell->attrs.underline && cell->attrs.underline)
           sgr[sgri++] = 4;
@@ -160,7 +165,7 @@ static void dump_eol(const VTermScreenCell *prevcell)
     case FORMAT_SGR:
       if(prevcell->attrs.bold || prevcell->attrs.underline || prevcell->attrs.italic ||
          prevcell->attrs.blink || prevcell->attrs.reverse || prevcell->attrs.strike ||
-         prevcell->attrs.conceal || prevcell->attrs.font)
+         prevcell->attrs.conceal || prevcell->attrs.font || prevcell->attrs.dim)
         printf("\x1b[m");
       break;
   }
