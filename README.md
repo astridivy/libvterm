@@ -1,9 +1,13 @@
-# libvterm fork
+# libvterm, with dim
 
-**Important**: This is currently not used by neovim. Vterm has instead been
-bundled into the neovim repo itself:
-https://github.com/neovim/neovim/tree/master/src/nvim/vterm. All pull requests
-should be sent to neovim instead.
+[libvterm](https://www.leonerd.org.uk/code/libvterm) plus dim text (SGR 2),
+which upstream drops. Forked from [neovim/libvterm](https://github.com/neovim/libvterm),
+whose `mirror` branch is an exact copy of upstream.
 
-This is a fork of https://www.leonerd.org.uk/code/libvterm. An exact mirror
-of upstream is in the branch `mirror`.
+- `VTermScreenCellAttrs` has a `dim` bit, `VTermAttr` has `VTERM_ATTR_DIM`, and
+  `VTermAttrMask` has `VTERM_ATTR_DIM_MASK`.
+- SGR 22 ends both bold and dim.
+- Each addition comes last or in a spare bit, so programs built against 0.3.3 still run.
+
+On Arch, `cd arch && makepkg -si` builds the last commit and replaces the
+`libvterm` package with `libvterm-dim`.

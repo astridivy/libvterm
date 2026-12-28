@@ -1,0 +1,31 @@
+# Builds the last commit of the checkout this file is in.
+pkgname=libvterm-dim
+pkgver=0.3.3
+pkgrel=1
+pkgdesc='VT220/xterm/ECMA-48 terminal emulator library, with dim text'
+arch=('x86_64')
+url='https://github.com/astridivy/libvterm'
+license=('MIT')
+depends=('glibc')
+makedepends=('git' 'perl')
+provides=("libvterm=$pkgver")
+conflicts=('libvterm')
+
+prepare() {
+  rm -rf "$srcdir/libvterm"
+  mkdir "$srcdir/libvterm"
+  git -C "$startdir/.." archive HEAD | tar x -C "$srcdir/libvterm"
+}
+
+build() {
+  make -C libvterm PREFIX=/usr VERSION=$pkgver
+}
+
+check() {
+  make -C libvterm VERSION=$pkgver test
+}
+
+package() {
+  make -C libvterm PREFIX=/usr VERSION=$pkgver DESTDIR="$pkgdir" install
+  install -Dm644 libvterm/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

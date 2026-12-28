@@ -1,0 +1,9 @@
+*.o
+*.lo
+*.la
+.libs/
+/bin/unterm
+/bin/vterm-ctrl
+/bin/vterm-dump
+/t/harness
+/src/encoding/*.inc
