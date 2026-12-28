@@ -17,6 +17,9 @@ prepare() {
   git -C "$startdir/.." archive HEAD | tar x -C "$srcdir/libvterm"
 }
 
+# libtool needs the -f that an exported RM=rm takes away
+unset RM
+
 build() {
   make -C libvterm PREFIX=/usr VERSION=$pkgver
 }
